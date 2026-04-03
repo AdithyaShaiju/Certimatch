@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Skill Gap | CertiMatch</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="/static/css/style.css?v=20260323c" />
+</head>
+<body>
+<header class="dashboard-header">
+  <div class="logo">CertiMatch</div>
+  <nav class="nav-buttons">
+    <a href="/dashboard/" class="nav-btn">Dashboard</a>
+    <a href="/upload/" class="nav-btn">Upload</a>
+    <a href="/jobs/" class="nav-btn">Jobs</a>
+    <a href="/salary/" class="nav-btn">Salary</a>
+    <a href="/skillgap/" class="nav-btn active-btn">Skill Gap</a>
+    <a href="/" class="nav-btn logout-btn" data-logout>Logout</a>
+  </nav>
+</header>
+
+<section class="skill-section">
+  <div class="skill-box">
+    <h2>Skill Gap Analysis</h2>
+    <p>Skills you need to improve for your target job.</p>
+
+    <div class="form-group">
+      <input type="text" id="targetRole" placeholder="Target Job Role (e.g. Data Scientist)">
+    </div>
+
+    <button onclick="analyzeSkill()" class="btn primary btn-block">Analyze</button>
+
+    <div id="skillResult" class="skill-result"></div>
+  </div>
+</section>
+
+<script src="/static/js/session.js?v=20260323c"></script>
+<script src="/static/js/skillgap.js?v=20260323c"></script>
+</body>
+</html>

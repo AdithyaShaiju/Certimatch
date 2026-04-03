@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Job Matches | CertiMatch</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20260323b" />
+</head>
+<body>
+<header class="dashboard-header">
+  <div class="logo">CertiMatch</div>
+  <nav class="nav-buttons">
+    <a href="/dashboard/" class="nav-btn">Dashboard</a>
+    <a href="/upload/" class="nav-btn">Upload</a>
+    <a href="/jobs/" class="nav-btn active-btn">Jobs</a>
+    <a href="/salary/" class="nav-btn">Salary</a>
+    <a href="/skillgap/" class="nav-btn">Skill Gap</a>
+    <a href="/" class="nav-btn logout-btn" data-logout>Logout</a>
+  </nav>
+</header>
+
+<section class="jobs-section">
+  <h2>Recommended Jobs</h2>
+  <p>Search, sort, and save the roles that best match your certificate skills.</p>
+
+  <div class="jobs-toolbar">
+    <input id="jobSearch" class="search-input" type="search" placeholder="Search role, company, or skill" />
+    <select id="sortSelect" class="sort-select">
+      <option value="match">Best match first</option>
+      <option value="salary_desc">Highest salary</option>
+      <option value="salary_asc">Lowest salary</option>
+      <option value="company_asc">Company A-Z</option>
+    </select>
+  </div>
+
+  <div class="filter-row">
+    <button class="filter-btn active-filter" data-filter="all">All Jobs</button>
+    <button class="filter-btn" data-filter="eligible">Eligible</button>
+    <button class="filter-btn" data-filter="partial">Needs Some Skills</button>
+    <button class="filter-btn" data-filter="saved">Saved</button>
+  </div>
+
+  <div class="jobs-summary">
+    <div id="jobsSummary">Loading recommendations...</div>
+    <div class="summary-pill" id="savedJobsPill">Saved jobs: 0</div>
+  </div>
+
+  <div id="jobList" class="job-container"></div>
+</section>
+
+<script src="/static/js/session.js?v=20260323b"></script>
+<script src="/static/js/jobs.js?v=20260323b"></script>
+</body>
+</html>

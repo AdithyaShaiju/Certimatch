@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Upload Certificate | CertiMatch</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20260323b" />
+</head>
+<body>
+<header class="dashboard-header">
+  <div class="logo">CertiMatch</div>
+  <nav class="nav-buttons">
+    <a href="/dashboard/" class="nav-btn">Dashboard</a>
+    <a href="/upload/" class="nav-btn active-btn">Upload</a>
+    <a href="/jobs/" class="nav-btn">Jobs</a>
+    <a href="/salary/" class="nav-btn">Salary</a>
+    <a href="/skillgap/" class="nav-btn">Skill Gap</a>
+    <a href="/" class="nav-btn logout-btn" data-logout>Logout</a>
+  </nav>
+</header>
+
+<div class="hero" style="padding:50px 24px;">
+  <h1>Upload Your Certificates</h1>
+  <p>Extract skills, preview files, and reprocess uploads whenever you update them.</p>
+</div>
+
+<section class="upload-section" style="margin-top:-30px;">
+  <div class="upload-card">
+    <h2>Select Certificates</h2>
+    <p>Upload one or more PDF or image certificates</p>
+
+    <div class="upload-area" id="uploadArea" onclick="document.getElementById('certInput').click()">
+      <input type="file" id="certInput" accept=".pdf,.jpg,.jpeg,.png" multiple />
+      <div class="upload-icon">Files</div>
+      <p><strong>Click to browse</strong> or drag and drop certificates here</p>
+      <p style="margin-top:6px;font-size:0.8rem;">PDF, JPG, PNG supported. Reopen the picker to add more files.</p>
+    </div>
+
+    <div id="fileName" style="font-size:0.85rem;color:#64748b;margin-bottom:12px;min-height:20px;"></div>
+    <div id="selectedFiles" style="display:none;margin-bottom:14px;"></div>
+
+    <button id="extractSkillsBtn" class="btn primary btn-block" onclick="extractSkills()">Extract Skills</button>
+
+    <div class="skills-box" id="skillsBox">
+      <h3>Extracted Skills</h3>
+      <div id="skillsList"></div>
+      <button class="btn primary btn-block" style="margin-top:18px;" onclick="goToDashboard()">Continue to Dashboard</button>
+    </div>
+  </div>
+</section>
+
+<section class="upload-section" style="padding-top:0;">
+  <div class="upload-card" style="max-width:880px;text-align:left;">
+    <h2>Your Uploaded Certificates</h2>
+    <p>Preview, reprocess, or remove any certificate already linked to your account.</p>
+    <div id="uploadMessage"></div>
+    <div id="uploadedCertificatesList" style="margin-top:18px;"></div>
+  </div>
+</section>
+
+<!-- Certificate Preview Modal -->
+<div id="certPreviewModal" class="cert-preview-modal" role="dialog" aria-modal="true" aria-label="Certificate Preview" style="display:none;">
+  <div class="cert-preview-backdrop" id="certPreviewBackdrop"></div>
+  <div class="cert-preview-box">
+    <div class="cert-preview-header">
+      <span id="certPreviewTitle" class="cert-preview-filename"></span>
+      <button id="certPreviewClose" class="cert-preview-close" aria-label="Close preview">&times;</button>
+    </div>
+    <div class="cert-preview-body">
+      <iframe id="certPreviewIframe" class="cert-preview-iframe" title="Certificate PDF Preview"></iframe>
+      <img id="certPreviewImg" class="cert-preview-img" alt="Certificate Image Preview" />
+      <p id="certPreviewUnsupported" class="cert-preview-unsupported" style="display:none;">
+        Preview not available for this file type.
+      </p>
+    </div>
+  </div>
+</div>
+
+<script src="/static/js/session.js?v=20260323b"></script>
+<script src="/static/js/upload.js?v=20260323b"></script>
+</body>
+</html>

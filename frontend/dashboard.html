@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Dashboard | CertiMatch</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="/static/css/style.css?v=20260323b" />
+</head>
+<body>
+<header class="dashboard-header">
+  <div class="logo">CertiMatch</div>
+  <nav class="nav-buttons">
+    <a href="/dashboard/" class="nav-btn active-btn">Dashboard</a>
+    <a href="/upload/" class="nav-btn">Upload</a>
+    <a href="/jobs/" class="nav-btn">Jobs</a>
+    <a href="/salary/" class="nav-btn">Salary</a>
+    <a href="/skillgap/" class="nav-btn">Skill Gap</a>
+    <a href="/" class="nav-btn logout-btn" data-logout>Logout</a>
+  </nav>
+</header>
+
+<div class="hero" id="heroSection">
+  <h1 id="welcomeMsg">Welcome</h1>
+  <p>Your personalized career dashboard</p>
+</div>
+
+<div class="stats-grid" id="statsGrid"></div>
+
+<div class="section">
+  <h2>Skills Detected from Your Certificates</h2>
+  <div id="skillsContainer" style="padding:0 0 20px;display:flex;flex-wrap:wrap;gap:8px;"></div>
+</div>
+
+<div class="section">
+  <div class="section-header-row">
+    <div>
+      <h2>Your Uploaded Certificates</h2>
+      <p class="section-subtitle">Manage uploaded files without leaving the dashboard.</p>
+    </div>
+    <a href="/upload/" class="section-link">Upload more</a>
+  </div>
+  <div id="dashboardMessage"></div>
+  <div id="certificatesContainer" class="jobs-grid">
+    <p style="color:#64748b;">Loading certificates...</p>
+  </div>
+</div>
+
+<div class="section">
+  <div class="section-header-row">
+    <div>
+      <h2>Recommended Jobs for You</h2>
+      <p class="section-subtitle">See why each role matches, save favorites, and apply when you are ready.</p>
+    </div>
+    <a href="/jobs/" class="section-link">View all matches</a>
+  </div>
+  <div class="jobs-grid" id="jobsContainer">
+    <p style="color:#64748b;">Loading...</p>
+  </div>
+</div>
+
+<script src="/static/js/session.js?v=20260323b"></script>
+<script src="/static/js/dashboard.js?v=20260323b"></script>
+</body>
+</html>
