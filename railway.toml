@@ -1,0 +1,6 @@
+[build]
+builder = "nixpacks"
+
+[deploy]
+startCommand = "cd certimatch_backend && python manage.py migrate && gunicorn certimatch_backend.wsgi --log-file -"
+healthcheckPath = "/"

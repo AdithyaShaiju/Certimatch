@@ -1,0 +1,1 @@
+web: gunicorn certimatch_backend.wsgi --log-file -
